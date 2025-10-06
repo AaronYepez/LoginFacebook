@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear cuenta | Facebook</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f0f2f5;
+      font-family: Arial, sans-serif;
+    }
+    .facebook-logo {
+      font-size: 50px;
+      color: #1877f2;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .card {
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .btn-facebook {
+      background-color: #42b72a;
+      color: white;
+      font-weight: bold;
+    }
+    .btn-facebook:hover {
+      background-color: #36a420;
+      color: white;
+    }
+    .form-label {
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container d-flex flex-column align-items-center justify-content-center vh-100">
+    <div class="facebook-logo">facebook</div>
+    <div class="card p-4" style="width: 400px;">
+      <h5 class="text-center mb-1">Crea una cuenta</h5>
+      <p class="text-center text-muted mb-3">Es rápido y fácil.</p>
+
+      <!-- FORMULARIO CON VALIDACIÓN -->
+      <form class="needs-validation" novalidate>
+        <div class="row g-2">
+          <div class="col">
+            <input type="text" class="form-control" placeholder="Nombre" required>
+            <div class="invalid-feedback">Por favor, escribe tu nombre.</div>
+          </div>
+          <div class="col">
+            <input type="text" class="form-control" placeholder="Apellido" required>
+            <div class="invalid-feedback">Por favor, escribe tu apellido.</div>
+          </div>
+        </div>
+
+        <label class="form-label mt-3 mb-1">Fecha de nacimiento</label>
+        <div class="row g-2">
+          <div class="col">
+            <select class="form-select" required>
+              <option value="">Día</option>
+              <option>5</option>
+            </select>
+            <div class="invalid-feedback">Selecciona el día.</div>
+          </div>
+          <div class="col">
+            <select class="form-select" required>
+              <option value="">Mes</option>
+              <option>oct</option>
+            </select>
+            <div class="invalid-feedback">Selecciona el mes.</div>
+          </div>
+          <div class="col">
+            <select class="form-select" required>
+              <option value="">Año</option>
+              <option>2025</option>
+            </select>
+            <div class="invalid-feedback">Selecciona el año.</div>
+          </div>
+        </div>
+
+        <label class="form-label mt-3 mb-1">Género</label>
+        <div class="d-flex justify-content-between">
+          <div class="form-check border rounded px-3 py-2">
+            <input class="form-check-input" type="radio" name="gender" id="mujer" required>
+            <label class="form-check-label" for="mujer">Mujer</label>
+          </div>
+          <div class="form-check border rounded px-3 py-2">
+            <input class="form-check-input" type="radio" name="gender" id="hombre" required>
+            <label class="form-check-label" for="hombre">Hombre</label>
+          </div>
+          <div class="form-check border rounded px-3 py-2">
+            <input class="form-check-input" type="radio" name="gender" id="personalizado" required>
+            <label class="form-check-label" for="personalizado">Personalizado</label>
+          </div>
+        </div>
+        <div class="invalid-feedback d-block text-center">Selecciona un género.</div>
+
+        <input type="email" class="form-control mt-3" placeholder="Número de celular o correo electrónico" required>
+        <div class="invalid-feedback">Introduce un correo o número válido.</div>
+
+        <input type="password" class="form-control mt-2" placeholder="Contraseña nueva" minlength="6" required>
+        <div class="invalid-feedback">La contraseña debe tener al menos 6 caracteres.</div>
+
+        <button type="submit" class="btn btn-facebook w-100 mt-3">Registrarte</button>
+
+        <div class="text-center mt-3">
+          <a href="#" class="text-decoration-none">¿Ya tienes una cuenta?</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPT DE VALIDACIÓN DE BOOTSTRAP -->
+  <script>
+    (() => {
+      'use strict'
+      const forms = document.querySelectorAll('.needs-validation')
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+  </script>
+
+</body>
+</html>
